@@ -1,0 +1,43 @@
+{
+  "name": "talos-cli",
+  "version": "1.0.0",
+  "description": "Command-line interface for Talos - Automated Recon & OSINT Toolkit",
+  "main": "src/index.js",
+  "bin": {
+    "talos": "./bin/reconcraft.js"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "security",
+    "recon",
+    "osint",
+    "scanner",
+    "cli",
+    "talos",
+    "penetration-testing",
+    "security-audit"
+  ],
+  "author": "WarriGodson",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WarriGodson/talos.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "strip-ansi": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

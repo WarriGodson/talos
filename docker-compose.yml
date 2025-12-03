@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: reconcraft-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SHODAN_API_KEY=${SHODAN_API_KEY}
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-10}
+      - DEFAULT_PORTS=${DEFAULT_PORTS:-80,443,22,21,25,3306,5432,6379,8080,8443}
+    env_file:
+      - .env
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - reconcraft-network
+
+networks:
+  reconcraft-network:
+    driver: bridge
